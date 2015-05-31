@@ -1,0 +1,12 @@
+There are multiple ways to improve Zeidon run-time performance.
+# Reducing Activation Time
+* JDBC: Bind all variables.  This will use JDBC binding when executing SELECT statements.  Allows compiled SQL statements to be cached.
+* Join tables.  Loads multiple entities in a single SELECT statement by joining tables.
+* Lazy Load.  Load specified entities only when they are referenced through a view.
+* Asynchronous activate.  Loads the entities in a background thread.
+* OI caching.  Cache an OI the first time it is activated and don't load it again.
+* Entity caching. Load all occurrences of an entity and store in a cache.  Subsequent activates will retrieve that entity type from the cache instead of the DB.
+* Load from parent.  Specify a child entity with just and ID so that the ID can be retrieved from the parent table.
+
+# Improve Cursor manipulation
+* Hashkey attributes.  Stores attribute values in a hash map so that setting a cursor by value is a fast operation.
