@@ -5,4 +5,15 @@ Instead, a user may specify in the LOD which entities should be joined together 
 ### When To Join
 In general, all child entities that have a max cardinality of 1 should be joined with their parents.  There is a button (see below) for specifying this.
 
-A Child with higher cardinality can be joined with its parent if it has a small number of columns and/or small 
+A Child with higher cardinality can be joined with its parent if it has a small number of columns and/or max cardinality.
+
+Note that it is possible to have multiple subobjects to be loaded with different joins.
+
+### When Not To Join
+For child entities with max cardinality of 1 do not specify a join if the relationship is sparse (e.g. few child entities will be loaded).  The overhead of joining the table is costlier than executing a rare SELECT.
+
+For other child entities, do not join tables that would end up with a lot of duplicate rows.  E.g. don't join two sibling children with their parent or join multiple levels of entities.
+
+### How to Specify a Join
+Joins are set in the LOD tool and are specified per database.  In the LOD tool select "File/Save LOD with other database..." then click the "Set DBH Info..." button.  For every entity that you want to join select "Activate by joining with parent" like this:
+![SpecifyJoin](images/SpecifyJoin.png?raw=true)
