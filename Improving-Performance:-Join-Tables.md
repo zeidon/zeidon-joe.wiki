@@ -20,3 +20,12 @@ Joins are set in the LOD tool and are specified per database.  In the LOD tool s
 ![SpecifyJoin](images/SpecifyJoin.png?raw=true)
 
 To automatically join all entities with max cardinality of 1 click the "Set x:1" button.  Don't forget to save your LOD.
+
+### Example
+In the above example, the following SQL is generated to load the root (Professor) and Advisee entities WITHOUT join:
+
+This is the generated SQL with the join specified:
+
+    SELECT professor.id, professor.name, student.id, student.name, student.fk_id_professor
+    FROM  professor LEFT JOIN
+          student ON student.fk_id_professor = professor.id;
