@@ -16,4 +16,7 @@ For other child entities, do not join tables that would end up with a lot of dup
 
 ### How to Specify a Join
 Joins are set in the LOD tool and are specified per database.  In the LOD tool select "File/Save LOD with other database..." then click the "Set DBH Info..." button.  For every entity that you want to join select "Activate by joining with parent" like this:
+
 ![SpecifyJoin](images/SpecifyJoin.png?raw=true)
+
+To automatically join all entities with max cardinality of 1 click the "Set x:1" button.  Don't forget to save your LOD.
