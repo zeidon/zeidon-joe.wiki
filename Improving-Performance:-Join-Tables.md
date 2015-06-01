@@ -22,10 +22,25 @@ Joins are set in the LOD tool and are specified per database.  In the LOD tool s
 To automatically join all entities with max cardinality of 1 click the "Set x:1" button.  Don't forget to save your LOD.
 
 ### Example
-In the above example, the following SQL is generated to load the root (Professor) and Advisee entities WITHOUT join:
+In the above example using this qualification:
+
+    val prof = new View( task ) basedOn( "Professor" )
+    // Activate all professors with Name = "Jim".
+    prof.activateWhere( _.Professor.Name = "Jim" )
+
+The following SQL is generated to load the root (Professor) and Advisee entities WITHOUT join:
+
+    SELECT professor.id, professor.name
+    FROM  professor 
+    WHERE professor.name = 'Jim';
+    
+    SELECT student.id, student.name, student.fk_id_professor
+    FROM student
+    student.fk_id_professor = ?;
 
 This is the generated SQL with the join specified:
 
     SELECT professor.id, professor.name, student.id, student.name, student.fk_id_professor
     FROM  professor LEFT JOIN
           student ON student.fk_id_professor = professor.id;
+    WHERE professor.name = 'Jim';
