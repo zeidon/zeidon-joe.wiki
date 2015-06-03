@@ -9,4 +9,4 @@ There are multiple ways to improve Zeidon run-time performance.
 * Load from parent.  Specify a child entity with just and ID so that the ID can be retrieved from the parent table.
 
 # Improve Cursor manipulation
-* Hashkey attributes.  Stores attribute values in a hash map so that setting a cursor by value is a fast operation.
+* Hashkey attributes.  Stores attribute values in a hash map so that setting a cursor by value is executed in constant time.
