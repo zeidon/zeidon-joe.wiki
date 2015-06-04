@@ -4,6 +4,7 @@ Asynchronous activates can be used to perform multiple activates at the same tim
 
 The activate will return immediately.  The view will block and wait for the activate to finish the first time it is used.  For example, to activate two OIs at the same time:
 
+    // Starts an activate but returns immediately.  The activate will take place in a background thread.
     val mUser1 = VIEW basedOn "mUser"
     mUser1.buildQual( _.User.ID = 1 ).asynchronous.activate
 
