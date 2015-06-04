@@ -4,7 +4,7 @@ There are multiple ways to improve Zeidon run-time performance.
 * **[Join tables](Improving-Performance;-Join-Tables).**  Loads multiple entities in a single SELECT statement by joining tables.
 * Lazy Load.  Load specified entities only when they are referenced through a view.
 * **[Asynchronous activate](Improving-Performance;-Asynchronous-Activates).**  Loads the OI in a background thread.
-* OI caching.  Cache an OI the first time it is activated and don't load it again.
+* **[OI caching](Improving-Performance;-OI-Caching)**.  Cache an OI the first time it is activated and don't load it again.
 * Entity caching. Load all occurrences of an entity and store in a cache.  Subsequent activates will retrieve that entity type from the cache instead of the DB.
 * Load from parent.  Specify a child entity with just an ID so that the ID can be retrieved from the parent table.
 * Load all records from a table in a single select (beta).
