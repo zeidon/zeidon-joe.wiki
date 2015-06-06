@@ -1,0 +1,1 @@
+Entities in a LOD can be flagged as Lazy Load.  Lazy Load entities will not be loaded from the DB unless they are explicitly referenced through a view.
