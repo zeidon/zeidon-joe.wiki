@@ -1,0 +1,1 @@
+An Entity Cache is an OI with root entity instances that can be used to fill in other OIs when they are activated.
