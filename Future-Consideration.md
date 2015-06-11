@@ -1,5 +1,12 @@
 This is a list of ideas that have yet to be implemented.
 
+
+# Backend
+### Support for Packages
+Currently, you can create scala file for an Object in Zeidon, but you cannot create a custom location 
+or package, the scala file must be located in x.y.z However, I would like to be able to instruct Zeidon where to 
+find the scala class from another package.
+
 # Misc
 
 ### Select Sets
