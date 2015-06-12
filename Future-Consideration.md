@@ -18,14 +18,12 @@ Functionality to create select sets from Scala on the fly.  Something like:
 
 ### Entity To List
 
-<code>
-  val el = view.entity.toList{_.AttrValue }<br />
-  view2.activateWhere(_.Entity.ID in (el)) name "view2" 
-</code>
+
+`  val el = view.entity.toList{_.AttrValue }
+   view2.activateWhere(_.Entity.ID in (el)) name "view2" `
 
 # Scala
 
 # Activation
 
 # Databases
-
