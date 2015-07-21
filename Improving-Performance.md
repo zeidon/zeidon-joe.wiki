@@ -7,6 +7,7 @@ There are multiple ways to improve Zeidon run-time performance.
 * **[OI caching](Improving-Performance;-OI-Caching)**.  Cache an OI the first time it is activated and don't load it again.
 * Entity caching. Load all occurrences of an entity and store in a cache.  Subsequent activates will retrieve that entity type from the cache instead of the DB.
 * Load from parent.  Specify a child entity with just an ID so that the ID can be retrieved from the parent table.
+* Duplicate Entity Instances.  In some situations duplicate entity instances can be loaded from a cache instead of the DB.
 * Load all records from a table in a single select (beta).
 
 # Improve Cursor manipulation
