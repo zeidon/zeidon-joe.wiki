@@ -1,0 +1,6 @@
+This is a test of media wiki
+
+== Level 2 ==
+
+'''''bold & italic'''''
+
