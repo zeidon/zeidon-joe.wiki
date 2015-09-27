@@ -3,9 +3,7 @@ By default Zeidon activates a LOD with a separate SELECT statement for entity in
 Instead, a user may specify in the LOD which entities should be joined together to be loaded in a single SELECT.  This can vastly reduce the number of statements that are executed.
 
 ### When To Join
-In general, all child entities that have a max cardinality of 1 should be joined with their parents.  There is a button (see below) for specifying this.
-
-A Child with higher cardinality can be joined with its parent if it has a small number of columns and/or max cardinality.
+In general, all child entities that have a max cardinality of 1 should be joined with their parents.  See below for specifying joins for all such relationships.  A Child with higher cardinality can be joined with its parent if it has a small number of columns and/or max cardinality.
 
 Note that it is possible to have multiple subobjects to be loaded with different joins.
 
