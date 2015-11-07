@@ -13,3 +13,8 @@ There are multiple ways to improve Zeidon run-time performance.
 
 # Improve Cursor manipulation
 * Hashkey attributes.  Stores attribute values in a hash map so that setting a cursor by value is executed in constant time.
+
+# JVM settings.
+
+## Interning Strings
+The JOE caches all the LOD structures (i.e. the *.XOD files) when they are loaded.  This includes interning most of the strings.  For applications that have a large number of LODs you may want to increase the size of the string pool in the JVM using -XX:StringTableSize parameter.  See [this guide](http://java-performance.info/string-intern-in-java-6-7-8/) for more information on the performance implications.
