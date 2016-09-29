@@ -1,7 +1,7 @@
 # 1.4.1
    * Removed log4j and switched to slf4j.  Zeidon applications must now include log4j (or similar loggers like logback) in their dependencies.  See  [test pom](https://github.com/zeidon/zeidon-joe/blob/current-dev/zeidon-tests/pom.xml) for an example.
+   * Bumped up Scala version to 2.11.8.
 
 # 1.4.0
    * Requires Java 8 to compile.
-   * Bumped up Scala version to 2.11.8.
    * Bug fixes.  See 1.4.0 [closed issues](https://github.com/zeidon/zeidon-joe/milestone/1?closed=1).
