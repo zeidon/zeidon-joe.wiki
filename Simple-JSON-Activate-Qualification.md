@@ -132,7 +132,7 @@ To qualify a child entity when it is loaded, use 'restrict' at the top level:
 ```json
 {
     "OrderId": 10,
-    "restrict": {
+    "$restrict": {
         "OrderDetail": {
             "Product" : { "ProductId": 11 }
         }
@@ -151,3 +151,16 @@ SELECT UNITPRICE, QUANTITY, DISCOUNT, PRODUCTID, ORDERID
 FROM  orderdetails
 WHERE (orderdetails.ORDERID = 10248 AND ( orderdetails.PRODUCTID = 11));
 ```
+
+## Qualification keyword aliases.
+
+The following keywords are aliases of each other and you may use whatever form is most readable for you.  Note that some keywords may cause problems if you have entities or attributes with the same name (e.g. "restrict").  In those situations use the keyword alias that is not a valid entity/attribute name (e.g. "$restrict").
+
+* $restrict, restrict, $restricting, restricting.
+* $or, or
+* $and, and
+* <, $lt, lt
+* <=, $lte, lte
+* >, $gt, gt
+* >=, $gte, gte
+* !=, <>, $neq, neq
