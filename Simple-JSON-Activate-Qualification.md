@@ -176,6 +176,11 @@ Ruby:
 order = task.activate( "Order", OrderId: 10, rootonly: true )
 ```
 
+Javascript/Typescript:
+```javascript
+let order = Order.activate( { OrderId: 10, rootonly: true } )
+```
+
 VML:
 ```
 // Not currently available in VML
