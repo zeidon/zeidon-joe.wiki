@@ -106,6 +106,7 @@ SELECT ORDERID, ORDERDATE, SHIPPEDDATE, REQUIREDDATE, FREIGHT, SHIPNAME, SHIPADD
 FROM  orders
 WHERE orders.ORDERID < 10 AND orders.CUSTOMERID = '10';
 ```
+Another example:
 ```json
 {
     "OrderId": { "<": 10 }, 
@@ -125,3 +126,28 @@ FROM  orders LEFT JOIN
 WHERE orders.ORDERID < 10 AND customers.COMPANYNAME = 'Acme';
 ```
 
+## Using "Restrict"
+To qualify a child entity when it is loaded, use 'restrict' at the top level:
+
+```json
+{
+    "OrderId": 10,
+    "restrict": {
+        "OrderDetail": {
+            "Product" : { "ProductId": 11 }
+        }
+    }
+}
+```
+
+Generates the following SQL:
+```sql
+SELECT ORDERID, ORDERDATE, SHIPPEDDATE, REQUIREDDATE, FREIGHT, SHIPNAME, SHIPADDRESS, SHIPCITY, SHIPREGION, SHIPPOSTALCODE,
+       SHIPCOUNTRY, EMPLOYEEID, CUSTOMERID, SHIPPERID
+FROM  orders
+WHERE orders.ORDERID = 10248;
+
+SELECT UNITPRICE, QUANTITY, DISCOUNT, PRODUCTID, ORDERID
+FROM  orderdetails
+WHERE (orderdetails.ORDERID = 10248 AND ( orderdetails.PRODUCTID = 11));
+```
