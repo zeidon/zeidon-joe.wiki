@@ -2,11 +2,12 @@ JSON can be used to create activate qualification.  Following samples are based 
 
 ## Simple qualification by Attribute
 
-`
+
+```json
 {
     OrderId: 10
 }
-`
+```
 
 ## Simple qualification by multiple attribute values.
 
