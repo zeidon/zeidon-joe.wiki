@@ -164,7 +164,7 @@ To activate only the root entities, use the rootOnly keyword:
     "$rootOnly": true
 }
 ```
-## Code sample
+## Code samples
 Scala:
 ```scala
 val order = new View( task ) basedOn "Order"
