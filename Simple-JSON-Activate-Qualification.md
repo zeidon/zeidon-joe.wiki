@@ -2,18 +2,28 @@ JSON can be used to create activate qualification.  Following samples are based 
 
 ## Simple qualification by Attribute
 
-
 ```json
 {
-    OrderId: 10
+    "OrderId": 10
 }
 ```
 
-## Simple qualification by multiple attribute values.
+Generates the following SQL:
+```sql
+SELECT ORDERID, ORDERDATE, SHIPPEDDATE, REQUIREDDATE, FREIGHT, SHIPNAME, SHIPADDRESS, SHIPCITY, SHIPREGION, SHIPPOSTALCODE,
+       SHIPCOUNTRY, EMPLOYEEID, CUSTOMERID, SHIPPERID
+FROM  orders
+WHERE orders.ORDERID = 10;
+```
 
-`{
-    OrderId: [ 10, 11, 12 ]
-}`
+## Simple qualification by multiple attribute values.
+Values are 'or'd together.
+
+```json
+{
+    "OrderId": [ 10, 11, 12 ]
+}
+```
 
 ## Qualification using multiple attributes
 
