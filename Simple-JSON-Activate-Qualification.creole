@@ -164,6 +164,20 @@ To activate only the root entities, use the rootOnly keyword:
     "$rootOnly": true
 }
 ```
+## Code sample
+Scala:
+
+```scala
+val order = new View( task ) basedOn "Order"
+order.activate{ _.fromJson( """{ "OrderId": 10 } """) }
+```
+
+```java
+QualificationBuilder qb = new QualificationBuilder( task );
+qb.setLodDef( "Order" );
+qb.loadFromJsonString( "{ \"OrderId\": 10 } " );
+qb.activate()
+```
 
 ## Qualification keyword aliases.
 
