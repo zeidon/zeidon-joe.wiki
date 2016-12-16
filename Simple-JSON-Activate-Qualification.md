@@ -171,6 +171,7 @@ val order = new View( task ) basedOn "Order"
 order.activate{ _.fromJson( """{ "OrderId": 10 } """) }
 ```
 
+Ruby:
 ```ruby
 order = task.activate( "Order", OrderId: 10, rootonly: true )
 ```
