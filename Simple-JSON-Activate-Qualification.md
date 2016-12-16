@@ -166,12 +166,21 @@ To activate only the root entities, use the rootOnly keyword:
 ```
 ## Code sample
 Scala:
-
 ```scala
 val order = new View( task ) basedOn "Order"
 order.activate{ _.fromJson( """{ "OrderId": 10 } """) }
 ```
 
+```ruby
+order = task.activate( "Order", OrderId: 10, rootonly: true )
+```
+
+VML:
+```
+// Not currently available in VML
+```
+
+Java:
 ```java
 QualificationBuilder qb = new QualificationBuilder( task );
 qb.setLodDef( "Order" );
