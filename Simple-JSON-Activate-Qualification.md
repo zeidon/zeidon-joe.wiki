@@ -57,7 +57,10 @@ Multiple attribute qualifications can be 'or'd using the '$or' field name.
 
 ```json
 {
-    "$or": [ { "OrderDate": "2016-12-01" }, { "ShippedDate": "2016-12-01" } ]
+    "$or": [ 
+        { "OrderDate": "2016-12-01" },
+        { "ShippedDate": "2016-12-01" }
+    ]
 }
 ```
 
@@ -86,7 +89,7 @@ SELECT ORDERID, ORDERDATE, SHIPPEDDATE, REQUIREDDATE, FREIGHT, SHIPNAME, SHIPADD
 FROM  orders
 WHERE orders.ORDERDATE > '2016-12-01' AND orders.SHIPPEDDATE > '2016-12-01';
 ```
-## Qualifying the root using child entity
+## Qualifying the root using a child entity
 
 To qualify the root with a value from child entity, use the entity name.
 
@@ -151,6 +154,16 @@ SELECT UNITPRICE, QUANTITY, DISCOUNT, PRODUCTID, ORDERID
 FROM  orderdetails
 WHERE (orderdetails.ORDERID = 10248 AND ( orderdetails.PRODUCTID = 11));
 ```
+## rootOnly keyword
+
+To activate only the root entities, use the rootOnly keyword:
+
+```json
+{
+    "OrderDate": { ">": "2016-12-01" }, 
+    "$rootOnly": true
+}
+```
 
 ## Qualification keyword aliases.
 
@@ -164,3 +177,4 @@ The following keywords are aliases of each other and you may use whatever form i
 * >, $gt, gt
 * >=, $gte, gte
 * !=, <>, $neq, neq
+* $rootOnly, rootOnly
