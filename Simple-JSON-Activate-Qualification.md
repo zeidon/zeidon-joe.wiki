@@ -178,7 +178,7 @@ order = task.activate( "Order", OrderId: 10, rootonly: true )
 
 Javascript/Typescript:
 ```javascript
-let order = Order.activate( { OrderId: 10, rootonly: true } )
+let order = Order.activate( { OrderId: 10, rootonly: true } );
 ```
 
 VML:
@@ -191,7 +191,7 @@ Java:
 QualificationBuilder qb = new QualificationBuilder( task );
 qb.setLodDef( "Order" );
 qb.loadFromJsonString( "{ \"OrderId\": 10 } " );
-qb.activate()
+qb.activate();
 ```
 
 ## Qualification keyword aliases.
