@@ -86,3 +86,42 @@ SELECT ORDERID, ORDERDATE, SHIPPEDDATE, REQUIREDDATE, FREIGHT, SHIPNAME, SHIPADD
 FROM  orders
 WHERE orders.ORDERDATE > '2016-12-01' AND orders.SHIPPEDDATE > '2016-12-01';
 ```
+## Qualifying the root using child entity
+
+To qualify the root with a value from child entity, use the entity name.
+
+```json
+{
+    "OrderId": { "<": 10 }, 
+    "Customer": { 
+       "CustomerId": 10
+    }
+}
+```
+
+Generates the following SQL:
+```sql
+SELECT ORDERID, ORDERDATE, SHIPPEDDATE, REQUIREDDATE, FREIGHT, SHIPNAME, SHIPADDRESS, SHIPCITY, SHIPREGION, SHIPPOSTALCODE,
+       SHIPCOUNTRY, EMPLOYEEID, CUSTOMERID, SHIPPERID
+FROM  orders
+WHERE orders.ORDERID < 10 AND orders.CUSTOMERID = '10';
+```
+```json
+{
+    "OrderId": { "<": 10 }, 
+    "Customer": { 
+       "CompanyName": "Acme"
+    }
+}
+```
+
+Generates the following SQL:
+```sql
+SELECT orders.ORDERID, orders.ORDERDATE, orders.SHIPPEDDATE, orders.REQUIREDDATE, orders.FREIGHT, orders.SHIPNAME,
+       orders.SHIPADDRESS, orders.SHIPCITY, orders.SHIPREGION, orders.SHIPPOSTALCODE, orders.SHIPCOUNTRY,
+       orders.EMPLOYEEID, orders.CUSTOMERID, orders.SHIPPERID
+FROM  orders LEFT JOIN
+       customers ON customers.CUSTOMERID = orders.CUSTOMERID
+WHERE orders.ORDERID < 10 AND customers.COMPANYNAME = 'Acme';
+```
+
