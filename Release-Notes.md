@@ -1,3 +1,6 @@
+# 1.5.0
+
+
 # 1.4.1
    * Removed log4j and switched to slf4j.  Zeidon applications must now include log4j (or similar loggers like logback) in their dependencies.  See  [test pom](https://github.com/zeidon/zeidon-joe/blob/current-dev/zeidon-tests/pom.xml) for an example.
    * scala.View is no longer a case class--it doesn't make sense because it is mutable.  Does not require a code change but does require a recompile of Zeidon Scala clients.
