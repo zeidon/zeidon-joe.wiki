@@ -1,6 +1,6 @@
 After installing Tomcat:
 
-* Pput zeidon.ini in the conf directory (note case will matter)
+* Put zeidon.ini in the conf directory (note case will matter)
 * Alter conf/catalina.properties and append ${catalina.base}/conf  to  shared.loader= 
 (ie. shared.loader=${catalina.base}/conf )
 * Put the .war file in webapps
