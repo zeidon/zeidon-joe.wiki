@@ -1,5 +1,10 @@
 # 1.5.0
-
+   * REST server using Scalatra.
+   * Created TypeScript XOD generator.
+   * SQL fix: when searching for NULL, also search for empty string ("").
+   * Initialize work attributes for every create, even when loading from the db.
+   * Set checkNullString to true for system tasks.
+   * If double domain is set to NaN it is automatically converted to null.
 
 # 1.4.1
    * Removed log4j and switched to slf4j.  Zeidon applications must now include log4j (or similar loggers like logback) in their dependencies.  See  [test pom](https://github.com/zeidon/zeidon-joe/blob/current-dev/zeidon-tests/pom.xml) for an example.
