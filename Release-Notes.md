@@ -5,7 +5,7 @@
    * Initialize work attributes for every create, even when loading from the db.
    * Set checkNullString to true for system tasks.
    * If double domain is set to NaN it is automatically converted to null.
-   * Added string interpolation.  See [javadoc][http://zeidon.github.io/zeidon-joe/javadoc/1.5/joe/com/quinsoft/zeidon/TaskQualification.html#interpolate-java.lang.String-java.util.Map-] for more.
+   * Added string interpolation.  See [javadoc](http://zeidon.github.io/zeidon-joe/javadoc/1.5/joe/com/quinsoft/zeidon/TaskQualification.html#interpolate-java.lang.String-java.util.Map-) for more.
 
 # 1.4.1
    * Removed log4j and switched to slf4j.  Zeidon applications must now include log4j (or similar loggers like logback) in their dependencies.  See  [test pom](https://github.com/zeidon/zeidon-joe/blob/current-dev/zeidon-tests/pom.xml) for an example.
