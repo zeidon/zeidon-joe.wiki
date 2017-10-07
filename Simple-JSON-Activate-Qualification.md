@@ -203,7 +203,7 @@ The following keywords are aliases of each other and you may use whatever form i
 * $and, and
 * <, $lt, lt
 * <=, $lte, lte
-* >, $gt, gt
-* >=, $gte, gte
+* \>, $gt, gt
+* \>=, $gte, gte
 * !=, <>, $neq, neq
 * $rootOnly, rootOnly
