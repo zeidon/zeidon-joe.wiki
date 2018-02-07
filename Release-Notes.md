@@ -9,6 +9,7 @@
    * Upgraded Scala version to 2.12.
    * Upgraded to Apache Commons Configuration2, which makes .ini keys case-insensitive.
    * Add QuoteNames INI/property setting to quote table names to support names with spaces.
+   * Automatically set create/update timestamps in tables with attribute names of DbCreateTimestamp and DbUpdateTimestamp.
 
 # 1.4.1
    * Removed log4j and switched to slf4j.  Zeidon applications must now include log4j (or similar loggers like logback) in their dependencies.  See  [test pom](https://github.com/zeidon/zeidon-joe/blob/current-dev/zeidon-tests/pom.xml) for an example.
