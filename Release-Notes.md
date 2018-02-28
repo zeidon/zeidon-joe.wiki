@@ -10,6 +10,10 @@
    * Upgraded to Apache Commons Configuration2, which makes .ini keys case-insensitive.
    * Add QuoteNames INI/property setting to quote table names to support names with spaces.
    * Automatically set create/update timestamps in tables with attribute names of DbCreateTimestamp and DbUpdateTimestamp.
+   * Column binding is now default and can be overridden with BindAllValues config value.  (Previously binding was the default only if DEBUG logging was turned off.)
+   * Added config value JoinAll1to1Relationships to automatically join all 1-to-1 relationships during activate.
+   * Updated REST logic to include commit.  There is now full support for HTTP REST server(s) using Sinatra.
+   * Added Postgresql as a DB supported by default.
 
 # 1.4.1
    * Removed log4j and switched to slf4j.  Zeidon applications must now include log4j (or similar loggers like logback) in their dependencies.  See  [test pom](https://github.com/zeidon/zeidon-joe/blob/current-dev/zeidon-tests/pom.xml) for an example.
