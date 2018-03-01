@@ -13,11 +13,22 @@ For child entities with max cardinality of 1 do not specify a join if the relati
 For other child entities, do not join tables that would end up with a lot of duplicate rows.  E.g. don't join two sibling children with their parent or join multiple levels of entities.
 
 ### How to Specify a Join
+
+#### LOD Tool
 Joins are set in the LOD tool and are specified per database.  In the LOD tool select "File/Save LOD with other database..." then click the "Set DBH Info..." button.  For every entity that you want to join select "Activate by joining with parent" like this:
 
 ![SpecifyJoin](images/SpecifyJoin.png?raw=true)
 
 To automatically join all entities with max cardinality of 1 click the "Set x:1" button.  Don't forget to save your LOD.
+
+#### Zeidon Properties file (e.g. zeidon.ini)
+
+You can specify that all 1-to-1 relationships should automatically be joined by adding the following to the DB section of the properties file:
+
+```
+[Northwind.MySql.jdbc.mysql]
+JoinAll1to1Relationships=true
+```
 
 ### Example
 In the above example using this qualification:
