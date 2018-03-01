@@ -1,5 +1,5 @@
 # 1.5.0
-   * **Fixed but that allowed attributes to be updated in entities that did not have update flag set.  This may cause some runtime errors.**
+   * **Fixed bug that allowed attributes to be updated in entities that did not have update flag set.  This may cause some runtime errors.**
    * REST server using Scalatra.
    * Created TypeScript XOD generator.
    * SQL fix: when searching for NULL, also search for empty string ("").
