@@ -16,6 +16,7 @@
    * Updated REST logic to include commit.  There is now full support for HTTP REST server(s) using Sinatra.
    * Added Postgresql as a DB supported by default.
    * Domains NOW REQUIRE Name and JavaClass.  (It's possible that old, unused domains have never had JavaClass specified; those will now cause a runtime error.)
+   * Added support for "open sql", which allows activation using ad hoc SQL instead of Zeidon-generated SQL.
 
 # 1.4.1
    * Removed log4j and switched to slf4j.  Zeidon applications must now include log4j (or similar loggers like logback) in their dependencies.  See  [test pom](https://github.com/zeidon/zeidon-joe/blob/current-dev/zeidon-tests/pom.xml) for an example.
