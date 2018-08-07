@@ -1,4 +1,7 @@
 # 1.5.0
+   * The name of the initialization file (aka zeidon.ini) can be specified at runtime via the ZEIDON_INI envvar.
+
+# 1.5.0
    * **Fixed bug that allowed attributes to be updated in entities that did not have update flag set.  This may cause some runtime errors.**
    * REST server using Scalatra.
    * Created TypeScript XOD generator.
