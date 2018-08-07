@@ -1,4 +1,4 @@
-# 1.5.0
+# 1.6.0
    * The name of the initialization file (aka zeidon.ini) can be specified at runtime via the ZEIDON_INI envvar.
 
 # 1.5.0
