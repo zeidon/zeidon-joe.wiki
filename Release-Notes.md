@@ -6,7 +6,13 @@
    * Fix: Don't attempt to sort hidden entities because it can cause a NullCursorException.  Hidden entities are assumed to come after non-hidden entities.
 
 # 1.6.0
+   * Multiple updates to support TypeScript generation.
    * The name of the initialization file (aka zeidon.ini) can be specified at runtime via the ZEIDON_INI envvar.
+   * Added support for OpenSQL (i.e. free-form SQL).
+   * JDBC connection string can specify username/password.
+   * Support for case-insensitive JSON/XML deserialization.
+   * Better blob support for serialization.
+   * Fix: bound attributes bug.
 
 # 1.5.0
    * **Fixed bug that allowed attributes to be updated in entities that did not have update flag set.  This may cause some runtime errors.**
