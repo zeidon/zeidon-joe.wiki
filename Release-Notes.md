@@ -1,3 +1,10 @@
+# 1.7.0
+   * Major update to how linked instances are stored internally to fix temporal entity bugs.
+   * Do not perform validation of read-only (AKA display-only) subobjects that have a root that is include-only.
+   * Do not commit read-only subobjects even if they are linked with updated instances.
+   * Fix: commit all attributes, including hidden ones, for linked instances.
+   * Fix: Don't attempt to sort hidden entities because it can cause a NullCursorException.  Hidden entities are assumed to come after non-hidden entities.
+
 # 1.6.0
    * The name of the initialization file (aka zeidon.ini) can be specified at runtime via the ZEIDON_INI envvar.
 
