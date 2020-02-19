@@ -1,3 +1,6 @@
+# 1.8.0
+   * XML serializer: don't write derived attributes by default; can be changed via setWriteDerivedAttributes.
+
 # 1.7.0
    * Major update to how linked instances are stored internally to fix temporal entity bugs.
    * Do not perform validation of read-only (AKA display-only) subobjects that have a root that is include-only.
