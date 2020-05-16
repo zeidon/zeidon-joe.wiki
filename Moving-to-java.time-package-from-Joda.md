@@ -1,5 +1,7 @@
 # Moving to java.time
 
+Early versions of Java did not have an effective package for dealing with DateTimes.  Joda was a package created to fill this void and Zeidon JOE has used Joda from the beginning.  However, most of the concepts of Joda were added to Java 8 and Joda is no longer needed.  Zeidon 2.0 moved from Joda's DateTime to java.time.ZonedDateTime; all timestamps in JOE are stored as a ZonedDateTime.
+
 Replacing Joda in the JOE will potentially break client code.  The following are the areas that might need to be updated, in order of likelyhood.
 
 ## Update Java EditString in Domains
@@ -23,5 +25,6 @@ sed -i 's/import org.joda.time.DateTime;/import java.time.ZonedDateTime;/g' [jav
 sed -i 's/\bDateTime\b/ZonedDateTime/g' [java_files]
 ```
 
+## Update DateTimeFormatter in Custom Domain Code
 
-## Updating DateTimeFormatter in Domain Code
+Joda's DateTimeFormatter could handle a list of formats, which would allow domains to parse multiple styles of dates, e.g. yyyy-MM-dd or MM-dd-yyyy.  The java.time.DateTimeFormatter can only handle one.  To bridge this gap a new Zeidon class was created: DomainDateTimeFormatter.  Custom domains should use this instead of java.time.DateTimeFormatter.
