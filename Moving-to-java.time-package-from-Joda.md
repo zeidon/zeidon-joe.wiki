@@ -14,5 +14,14 @@ The format characters for Java's formatter are slightly different from Joda.  Yo
 |   |   |   |   |   |
 
 
-## Replace Joda DateTime with ZonedDateTime in code.
+## Replace Joda DateTime with ZonedDateTime in Code
 
+Generated Java uses strings so it does not have to be updated.  For other Java code, it is usually enough to do a text search/replace.  See the script `scripts/convert-deprecated-code/upgrade-to-java.time.sh` for a more complete list of changes but the following will capture most changes:
+
+```
+sed -i 's/import org.joda.time.DateTime;/import java.time.ZonedDateTime;/g' [java_files]
+sed -i 's/\bDateTime\b/ZonedDateTime/g' [java_files]
+```
+
+
+## Updating DateTimeFormatter in Domain Code
