@@ -3,7 +3,7 @@ JOE 2.0 has potentially breaking changes.
    * Removed Joda datetime package and replaced it with the standard Java 8 java.time package.  [[See here for help|Moving-to-java.time-package-from-Joda]] in updating your projects to java.time.
 
 # 1.8.0
-   * XML serializer: don't write derived attributes by default; can be changed via setWriteDerivedAttributes.
+   * XML serializer: don't write derived attributes by default; can be changed via `serializer.setWriteDerivedAttributes( true )`.
 
 # 1.7.0
    * Major update to how linked instances are stored internally to fix temporal entity bugs.
