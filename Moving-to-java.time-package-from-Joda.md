@@ -25,6 +25,12 @@ sed -i 's/import org.joda.time.DateTime;/import java.time.ZonedDateTime;/g' [jav
 sed -i 's/\bDateTime\b/ZonedDateTime/g' [java_files]
 ```
 
+### ZonedDateTime from string
+
+```
+ZonedDateTime.parse( dateString )
+```
+
 ## Update DateTimeFormatter in Custom Domain Code
 
 Joda's DateTimeFormatter could handle a list of formats, which would allow domains to parse multiple styles of dates, e.g. yyyy-MM-dd or MM-dd-yyyy.  The java.time.DateTimeFormatter can only handle one.  To bridge this gap a new Zeidon class was created: DomainDateTimeFormatter.  Custom domains should use this instead of java.time.DateTimeFormatter.
