@@ -4,6 +4,8 @@ The following needs to be done to set up a Zeidon application for serial/autoinc
 
 Run the TZTEDBLD tool; this edits the list of available DB Handlers for your Zeidon applications.  Create a DB Handler specification without a GenKey executable.  Here is a sample for MySQL:
 
+![Screenshot](images/tztedbld.png?raw=true)
+
 A specification without a GenKey handler tells JOE to let the DB handle it.
 
 ## 2. Update the Physical Environment
