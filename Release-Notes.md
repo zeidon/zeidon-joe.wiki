@@ -1,8 +1,10 @@
 # 2.0.0
 JOE 2.0 has potentially breaking changes.
    * Removed Joda datetime package and replaced it with the standard Java 8 java.time package.  [[See here for help|Moving-to-java.time-package-from-Joda]] in updating your projects to java.time.
-   * Change up how INI file is located; for default configuration the environment variable ZEIDON_INI now overrides all.
    * Fixed bug in copyAttributes that was attempting to copy null attributes even though flag indicated not to.
+   * Change up how INI file is located; for default configuration the environment variable ZEIDON_INI now overrides all.
+
+   Non-breaking changes:
    * No longer require "version" attribute in serialized JSON.  We might not ever go to a version 2.
 
    Scala:
