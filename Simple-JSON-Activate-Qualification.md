@@ -167,13 +167,12 @@ To activate only the root entities, use the rootOnly keyword:
 ## Code samples
 Scala:
 ```scala
-val order = new View( task ) basedOn "Order"
-order.activate{ _.fromJson( """{ "OrderId": 10 } """) }
+val order = task.Order.activate{ _.fromJson( """{ "OrderId": 10 } """) }
 ```
 
 Ruby:
 ```ruby
-order = task.activate( "Order", OrderId: 10, rootonly: true )
+order = task.Order.activate( OrderId: 10, rootonly: true )
 ```
 
 Javascript/Typescript:
