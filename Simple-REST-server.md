@@ -3,4 +3,4 @@ A simple REST server can be created for any Zeidon project that can serve all LO
 1. zeidon-jaxrs: A Java project that uses standard JAX-RS annotations for designating end-points.
 1. zeidon-scalatra-rest: A Scala project that uses Scalatra for defining end-points.
 
-See [https://github.com/DeegC/Zeidon-Northwind](sample Zeidon app) for examples on how to use these projects in your build.
+See [sample Zeidon app](https://github.com/DeegC/Zeidon-Northwind) for examples on how to use these projects in your build.
