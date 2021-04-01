@@ -76,8 +76,8 @@ WHERE  ( orders.ORDERDATE = '2016-12-01' OR orders.SHIPPEDDATE = '2016-12-01' ) 
 Valid operators are:
 * <, lt
 * <=, lte
-* >, gt
-* >=, gte
+* \>, gt
+* \>=, gte
 * =, ==, eq
 * !=, <>, neq
 * like
