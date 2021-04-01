@@ -73,12 +73,22 @@ WHERE  ( orders.ORDERDATE = '2016-12-01' OR orders.SHIPPEDDATE = '2016-12-01' ) 
 ```
 ## Using operators other than '='.
 
-To use an operator other than "=", use $lt, <, $gt, >, $neq, etc.
+Valid operators are:
+* <, lt
+* <=, lte
+* >, gt
+* >=, gte
+* =, ==, eq
+* !=, <>, neq
+* like
+* ilike
+
+To explicitly specify an operator, use:
 
 ```json
 {
     "OrderDate": { ">": "2016-12-01" }, 
-    "ShippedDate": { "$gt": "2016-12-01" }
+    "ShippedDate": { "lt": "2016-12-01" }
 }
 ```
 
@@ -87,7 +97,7 @@ Generates the following SQL:
 SELECT ORDERID, ORDERDATE, SHIPPEDDATE, REQUIREDDATE, FREIGHT, SHIPNAME, SHIPADDRESS, SHIPCITY, SHIPREGION, SHIPPOSTALCODE,
        SHIPCOUNTRY, EMPLOYEEID, CUSTOMERID, SHIPPERID
 FROM  orders
-WHERE orders.ORDERDATE > '2016-12-01' AND orders.SHIPPEDDATE > '2016-12-01';
+WHERE orders.ORDERDATE > '2016-12-01' AND orders.SHIPPEDDATE < '2016-12-01';
 ```
 ## Qualifying the root using a child entity
 
@@ -161,9 +171,22 @@ To activate only the root entities, use the rootOnly keyword:
 ```json
 {
     "OrderDate": { ">": "2016-12-01" }, 
-    "$rootOnly": true
+    "rootOnly": true
 }
 ```
+
+## orderBy keyword
+
+Follow are all examples of orderBy:
+
+```json
+      {
+        orderBy: "age"
+        orderBy: { age: "desc" }
+        orderBy: [ { age: "desc" }, { gender: "asc"} ]
+      }
+```
+
 ## Code samples
 Scala:
 ```scala
@@ -206,3 +229,5 @@ The following keywords are aliases of each other and you may use whatever form i
 * \>=, $gte, gte
 * !=, <>, $neq, neq
 * $rootOnly, rootOnly
+* $like, like
+* $ilike, ilike
