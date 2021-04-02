@@ -53,11 +53,11 @@ WHERE orders.ORDERDATE = '2016-12-01' AND orders.SHIPPEDDATE = '2016-12-01';
 
 ## Qualification using multiple attributes with OR
 
-Multiple attribute qualifications can be 'or'd using the '$or' field name.
+Multiple attribute qualifications can be 'or'd using the 'or' field name.
 
 ```json
 {
-    "$or": [ 
+    "or": [ 
         { "OrderDate": "2016-12-01" },
         { "ShippedDate": "2016-12-01" }
     ]
@@ -145,7 +145,7 @@ To qualify a child entity when it is loaded, use 'restrict' at the top level:
 ```json
 {
     "OrderId": 10,
-    "$restrict": {
+    "restrict": {
         "OrderDetail": {
             "Product" : { "ProductId": 11 }
         }
