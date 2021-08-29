@@ -1,3 +1,8 @@
+# 2.1.0
+   * Fixed bug that allowed a commit of entities under a read-only subobject root.
+   * Added Javascript build and deploy infrastructure.
+   * A lot of changes to Javascript code to make the JS OE closer to JOE.
+
 # 2.0.0
 JOE 2.0 has potentially breaking changes.
    * Removed Joda datetime package and replaced it with the standard Java 8 java.time package.  [[See here for help|Moving-to-java.time-package-from-Joda]] in updating your projects to java.time.
