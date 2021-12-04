@@ -1,5 +1,6 @@
 # 2.1.0
    * Fixed bug that allowed a commit of entities under a read-only subobject root.
+   * Refactored REST and HTTP code into their own subprojects.
    * Added Javascript build and deploy infrastructure.
    * A lot of changes to Javascript code to make the JS OE closer to JOE.
 
