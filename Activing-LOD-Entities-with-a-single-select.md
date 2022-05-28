@@ -55,5 +55,5 @@ Single Select can be turned on for all activates by default by setting a flag in
 [APP-NAME]
 ;; Indicates whether all entities of a single type in a LOD should be activated in a single select.
 ;; NOTE: changing this will effect all the tests!
-ActivateWithSingleSelect=N
+ActivateWithSingleSelect=Y
 ```
