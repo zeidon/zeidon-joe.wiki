@@ -1,4 +1,5 @@
 # 2.1.0
+   * Finished implementing activation with a [single select](Activing-LOD-Entities-with-a-single-select).
    * Fixed bug that allowed a commit of entities under a read-only subobject root.
    * Refactored REST and HTTP code into their own subprojects.
    * Added Javascript build and deploy infrastructure.
