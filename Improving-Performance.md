@@ -9,7 +9,7 @@ There are multiple ways to improve Zeidon run-time performance.
 * **[Rolling Pagination](Improving-Performance;-Rolling-Pagination).**  Load root entities in a sequence of pages.
 * Load from parent.  Specify a child entity with just an ID so that the ID can be retrieved from the parent table.
 * Duplicate Entity Instances.  In some situations duplicate entity instances can be loaded from a cache instead of the DB.
-* Load all records from a table in a single select (beta).
+* Load all matching entity types from a table in a [single select](Activing-LOD-Entities-with-a-single-select)
 
 # Improve Cursor manipulation
 * Hashkey attributes.  Stores attribute values in a hash map so that setting a cursor by value is executed in constant time.
