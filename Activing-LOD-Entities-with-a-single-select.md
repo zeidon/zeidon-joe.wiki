@@ -1,4 +1,4 @@
-Starting with version 2.1, to increase performance, it is possible to configure Zeidon to activate all LOD entities of a single type with a single select.  
+To increase performance, starting with version 2.1 it is possible to configure Zeidon to activate all LOD entities of a single type with a single select.  
 
 # Explanation
 
